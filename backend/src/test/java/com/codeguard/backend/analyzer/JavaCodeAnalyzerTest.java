@@ -2386,5 +2386,30 @@ void shouldDetectUnreachableCodeWhenTryAndCatchBothReturn() {
     );
 }
 
+@Test
+void shouldNotFlagComparisonBetweenStringAndIntegerAsJava010() {
+    String source = """
+            class Example {
+                void check() {
+                    String value = "hello";
+                    Integer value2 = 10;
+
+                    if (value == value2) {
+                        System.out.println("Equal");
+                    }
+                }
+            }
+            """;
+
+    List<AnalysisFinding> findings = analyzer.analyze(source);
+
+    assertEquals(
+            0,
+            findings.stream()
+                    .filter(finding -> finding.ruleId().equals("JAVA-010"))
+                    .count()
+    );
+}
+
 
 }
